@@ -1,0 +1,44 @@
+classDiagram
+    class BaseUser{
+        +str id
+        +str name
+    }
+    class User{
+        +list playlists
+        +list following
+        +create_playlist(name)
+        +delete_playlist(playlist_id)
+        +follow_artist(artist)
+        +unfollow_artist(artist_id)
+    }
+    class Artist{
+        +list albums
+        +create_album(name)
+        +delete_album(album_id)
+    }
+    class Album{
+        +str id
+        +str title
+        +list songs
+    }
+    class Song{
+        +str id
+        +str title
+        +int duration
+    }
+    class Playlist{
+        +str id
+        +str name
+        +list songs
+        +add_song(song)
+        +remove_song(song_id)
+        +add_album(album)
+    }
+
+    User --|> BaseUser
+    Artist --|> BaseUser
+    Artist "1" *-- "*" Album
+    Album "1" *-- "1..*" Song
+    User "1" *-- "*" Playlist
+    Playlist "*" o-- "*" Song
+    User "*" --> "*" Artist

@@ -1,0 +1,11 @@
+sequenceDiagram
+    actor User
+    participant R as ROGUIMAX (UI/API)
+    participant Playlist
+
+    User->>R: select_playlist(playlist_id)
+    R-->>User:
+    User->>R: select_song(song_id)
+    R->>Playlist: add_song(song_id)
+    Playlist-->>R:
+    R-->>User:

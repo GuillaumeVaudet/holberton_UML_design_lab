@@ -1,0 +1,11 @@
+sequenceDiagram
+    actor User
+    participant R as ROGUIMAX (UI/API)
+    participant Database
+
+    User->>R: select_artist(artist_id)
+    R-->>User:
+    User->>R: follow_artist(artist_id)
+    R->>Database: save_relation(user_id, artist_id)
+    Database-->>R:
+    R-->>User:
